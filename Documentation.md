@@ -137,15 +137,7 @@ function ExampleModule() {
     };
 
     this.getCategory = function() {
-        return "Exploit";
-    };
-
-    this.onEnable = function() {
-        chat.print("§c§lHey! I am now enabled.");
-    };
-
-    this.onDisable = function() {
-        chat.print("§c§lBye! I am now disabled.");
+        return "Misc";
     };
 
     this.onUpdate = function() {
