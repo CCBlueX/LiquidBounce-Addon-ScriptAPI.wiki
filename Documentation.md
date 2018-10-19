@@ -7,7 +7,7 @@ The ScriptManager allows the importation and deletion of scripts without having 
 
 ### General information about the script
 The main file of your project has to contain the following basic information. It will be visible in the ScriptManager.
-```
+```js
 var scriptName = "Demo Script"; // The name of your script
 var scriptVersion = 1.0; // The version of your script 
 var scriptAuthor = "CCBlueX"; // The author of your script (eg. your username)
@@ -15,7 +15,7 @@ var scriptAuthor = "CCBlueX"; // The author of your script (eg. your username)
 
 ### Creating a new module
 Every module is scoped in a function which has the same name as the module you are going to create. It will be acting like a class and the name should therefore start with a capital letter. 
-```
+```js
 function ExampleModule() {
 
 }
@@ -24,7 +24,7 @@ function ExampleModule() {
 Information about the module should be defined at the beginning of the function. Each module has a name, a category and a description. The category specifies to which ClickGUI/TabGUI category the module should be added. The following categories are available: `Combat, Player, Movement, Render, World, Misc, Exploit, Fun`.
 
 This is what your module structure should look like:
-```
+```js
 function ExampleModule() {
 
     this.getName = function() {
@@ -50,14 +50,14 @@ LiquidBounce supports several events. Code inside an event will be executed if i
 * onRender3D: Is called when 3D content is being drawn on the screen.
 
 An event looks like this:
-```
+```js
 this.eventName = function() {
     // Your code here
 };
 ```
 
 The code below will let the player swing the currently held item constantly when enabled:
-```
+```js
 function ExampleModule() {
 
     this.getName = function() {
@@ -79,12 +79,12 @@ function ExampleModule() {
 ```
 
 After the module has been created it has to be instantiated. The following code creates a new instance of ExampleModule and stores it in a variable:
-```
+```js
 var exampleModule = new ExampleModule();
 ```
 
 Additionally every module needs a ClientInstance before it can be registered. The ClientInstance is used internally by LiquidBounce to refer to a module. It has to be declared just below the module instance. This is done to make it globally scoped and thereby accessible from every function inside the script. 
-```
+```js
 var exampleModuleClient;
 ```
 
@@ -96,28 +96,28 @@ Just like modules, the entire script has events as well. The following events ar
 To register a new module the following lines of code have to be added to the bottom of the script.
 
 onLoad() is only used to register new Creative Inventory Tabs. 
-```
+```js
 function onLoad() {
     // Currently this event has to be in every script even if it is not directly needed.
 };
 ```
 
 Modules have to be registered inside the onEnable event and the response of the ModuleManager from the client has to be saved in the module's ClientInstance variable.
-```
+```js
 function onEnable() {
     exampleModuleClient = moduleManager.registerModule(exampleModule);
 };
 ```
 
 It is important that each module which has been registered can also be unregistered by the client. Make sure to pass the module's ClientInstance as the parameter instead of its ScriptInstance.
-```
+```js
 function onDisable() {
     moduleManager.unregisterModule(exampleModuleClient);
 };
 ```
 
 That is it! The entire code of the script created on this page looks like this:
-```
+```js
 var scriptName = "Demo Script"; // The name of your script
 var scriptVersion = 1.0; // The version of your script 
 var scriptAuthor = "CCBlueX"; // The author of your script (eg. your username)
