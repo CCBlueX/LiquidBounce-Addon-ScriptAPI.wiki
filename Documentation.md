@@ -89,11 +89,9 @@ var exampleModuleClient;
 ```
 
 Just like modules, the entire script has events as well. The following events are available:
-```
 * onLoad: Is called once the script has been loaded by the client.
 * onEnable: Is called once the script has been enabled by the client.
 * onDisabled: Is called once the script is being disabled by the client (eg. when the user reloads the client)
-```
 
 To register a new module the following lines of code have to be added to the bottom of the script.
 
