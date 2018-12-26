@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/CCBlueX/FileCloud/master/LiquidBounce/liquidbounce-logo.png" alt="logo" width="300">
+<img src="https://img.liquidbounce.net/uxc/liquidbounce-and-js.png" alt="logo" width="500">
 
 # LiquidBounce Script API
 LiquidBounce offers a scripting API which allows the creation of custom Modules, Commands and Creative Inventory Tabs using [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).  
