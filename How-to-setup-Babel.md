@@ -12,7 +12,7 @@ Thereby possibility two is the simpler and more flexible one. In the following y
 ## What is Babel?
 Babel is popular tool for using the newest features of the JavaScript programming language. As a transpiler, or source-to-source compiler, developers can program using new ECMAScript 6 (ES6) language features by using Babel to convert their source code into versions of JavaScript that evolving browsers are able to process. (<a href="https://en.wikipedia.org/wiki/Babel_(compiler)">Wikipedia</a>)
 
-## Setup
+## Setup ([Video](https://youtu.be/Nh0grda34wI))
 1. Download the latest version of NodeJS, install it on your system and reboot your computer.
 2. Create a new folder for your script project and open a terminal in it (e.g. CMD on Windows).
 3. A new NodeJS project must first be initiated in this folder. This can be done with the following command: `npm init`. Which data you want to specify in the following is up to you.
