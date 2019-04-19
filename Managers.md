@@ -24,7 +24,7 @@ var module = new Module(); // The module has to be instantiated before it can be
 var moduleClient; // A second variable has to be declared inside the script's body which will later contain a reference to the module used by the client. 
 
 function onEnable() {
-    moduleClient = commandManager.registerModule(module); // The response has to be stored in the variable declared above.
+    moduleClient = moduleManager.registerModule(module); // The response has to be stored in the variable declared above.
 };
 
 function onDisable() {
