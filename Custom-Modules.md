@@ -61,19 +61,19 @@ this.onMotion = function(event) {
 this.onRender2D = function(event) {
     // Code in here will be executed when the client draws its 2D elements
 
-    var partialTicks = event.getPartialTicks(); // Used to render FPS independent animations
+    var partialTicks = event.partialTicks; // Used to render FPS independent animations
 };
 
 this.onRender3D = function(event) {
     // Code in here will be executed when the client draws its 3D elements
 
-    var partialTicks = event.getPartialTicks(); // Used to render FPS independent animations
+    var partialTicks = event.partialTicks; // Used to render FPS independent animations
 };
 
 this.onAttack = function(event) {
     // Code in here will be executed when an entity is being attacked
 
-    var targetEntity = event.getTargetEntity();
+    var targetEntity = event.targetEntity;
 };
 
 this.onJump = function(event) {
