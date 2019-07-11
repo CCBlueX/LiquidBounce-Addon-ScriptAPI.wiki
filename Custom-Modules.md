@@ -54,8 +54,8 @@ this.onUpdate = function() {
 this.onMotion = function(event) {
     // Code in here is being executed everytime the player receives motion
 
-    var eventState = event.getEventState();
-    eventState.getStateName(); // PRE or POST 
+    var eventState = event.eventState;
+    eventState.stateName; // PRE or POST 
 };
 
 this.onRender2D = function(event) {
@@ -80,18 +80,18 @@ this.onJump = function(event) {
     // Code in here will be executed when the player jumps
     
     event.cancelEvent() // Cancels the event
-    event.isCancelled() // Whether the event has been cancelled
+    event.cancel // Whether the event has been cancelled
 
-    var motion = event.getMotion();
-    event.setMotion(0.42);
+    var motion = event.motion;
+    event.motion = 0.42;
 };
 
 this.onPacket = function(event) {
     // Code in here will be executed when the client receives a packet
 
     event.cancelEvent() // Cancels the event
-    event.isCancelled() // Whether the event has been cancelled
+    event.cancel // Whether the event has been cancelled
 
-    var packet = event.getPacket();
+    var packet = event.packet;
 };
 ```
