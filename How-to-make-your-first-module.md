@@ -1,12 +1,14 @@
 ## ScriptManager
-The ScriptManager allows the importation and deletion of scripts without having to manually place the files in LiquidBounce's script folder. Both seperate JavaScript files and zipped script packages are supported.
+The ScriptManager serves as an overview of all installed scripts, their author and current version. It also allows importing additional scripts and deleting already installed ones. The Import button allows you to import single script files as well as compressed zip packages cotaining multiple script files.
 
 ![scriptmanager](https://img.liquidbounce.net/uxc/2018-10-19_01-05-29_java.jpg)
 
 ## Getting started with developing
+LiquidBounce's script API is based on Rhino, a JavaScript implementation written entirely in Java. Rhino compiles scripts to regular byte code and loads it into the runtime using a class loader. 
+The script API allows direct access to all Minecraft classes and Java features.
 
 ### General information about the script
-The main file of your project has to contain the following basic information. It will be visible in the ScriptManager.
+The main file of your project must contain the following basic information. These will be displayed in the ScriptManager.
 ```js
 var scriptName = "Demo Script"; // The name of your script
 var scriptVersion = 1.0; // The version of your script 
@@ -21,9 +23,9 @@ function ExampleModule() {
 }
 ```
 
-Information about the module should be defined at the beginning of the function. Each module has a name, a category and a description. The category specifies to which ClickGUI/TabGUI category the module should be added. The following categories are available: `Combat, Player, Movement, Render, World, Misc, Exploit, Fun`.
+Information about the module should be defined at the beginning of the function. Each module has a name, a category and a description. The provided category specifies in which ClickGUI/TabGUI category the module should be displayed. The following categories are available: `Combat, Player, Movement, Render, World, Misc, Exploit, Fun`.
 
-This is what your module structure should look like:
+This is what your general module structure should look like:
 ```js
 function ExampleModule() {
 
@@ -41,22 +43,19 @@ function ExampleModule() {
 }
 ```
 
-LiquidBounce supports several events. Code inside an event will be executed if its condition is met. The following events are available:
-* onEnable: Is only called once directly after the module has been enabled.
-* onDisable: Is called when the user disables the module.
-* onUpdate: Is called once every tick (~20 times per second) if the module is enabled. Code inside the onUpdate event is being executecd practically constantly.
-* onMotion: Is called everytime the user receives motion (eg. when he is jumping).
-* onRender2D: Is called when 2D content is being drawn on the screen.
-* onRender3D: Is called when 3D content is being drawn on the screen.
+LiquidBounce offers several functions that are called by the client as soon as the corresponding event is triggered. The following events are supported among others. For the complete list, click <a href="https://github.com/CCBlueX/LiquidBounce-ScriptAPI/wiki/Custom-Modules#module-events">here</a>.
+* onEnable: Is called as soon as the module is activated.
+* onDisable: Is called as soon as the module is disabled.
+* onUpdate: Is called once every tick (~20 times per second) if the module is enabled. Code in this event is therefore executed practically permanently.
 
-An event looks like this:
+In the code, an event looks like this:
 ```js
 this.eventName = function() {
     // Your code here
 };
 ```
 
-The code below will let the player swing the currently held item constantly when enabled:
+The code below will make the player swing the currently held item constantly when enabled:
 ```js
 function ExampleModule() {
 
@@ -78,7 +77,7 @@ function ExampleModule() {
 }
 ```
 
-After the module has been created it has to be instantiated. The following code creates a new instance of ExampleModule and stores it in a variable:
+Every module must be instantiated before it can be registered with the client. The following code creates a new instance of ExampleModule and stores it in a variable called `exampleModule`:
 ```js
 var exampleModule = new ExampleModule();
 ```
@@ -88,42 +87,30 @@ Additionally every module needs a ClientInstance before it can be registered. Th
 var exampleModuleClient;
 ```
 
-Just like modules, the entire script has events as well. The following events are available:
-* onLoad: Is called once the script has been loaded by the client.
+Similar to modules, the whole script has some events. The following events are available:
+* onLoad: Is called when the client loads the script.
 * onEnable: Is called once the script has been enabled by the client.
-* onDisabled: Is called once the script is being disabled by the client (eg. when the user reloads the client)
+* onDisabled: Is called as soon as the client deactivates the script (e.g. when the user reloads the client).
 
-To register a new module the following lines of code have to be added to the bottom of the script.
-
-onLoad() is only used to register new Creative Inventory Tabs. 
-```js
-function onLoad() {
-    
-};
-```
-
-Modules have to be registered inside the onEnable event and the response of the ModuleManager from the client has to be saved in the module's ClientInstance variable.
+Modules must be registered with the client in the onEnable event.
 ```js
 function onEnable() {
-    exampleModuleClient = moduleManager.registerModule(exampleModule);
+    moduleManager.registerModule(exampleModule);
 };
 ```
 
-It is important that each module which has been registered can also be unregistered by the client. Make sure to pass the module's ClientInstance as the parameter instead of its ScriptInstance.
+In the onDisable event, all modules must also be un-registered again.
 ```js
 function onDisable() {
-    moduleManager.unregisterModule(exampleModuleClient);
+    moduleManager.unregisterModule(exampleModule);
 };
 ```
 
-That is it! The entire code of the script created on this page looks like this:
+That is it! You have now written your first script. The entire code created on this page looks like this:
 ```js
 var scriptName = "Demo Script"; // The name of your script
 var scriptVersion = 1.0; // The version of your script 
 var scriptAuthor = "CCBlueX"; // The author of your script (eg. your username)
-
-var exampleModule = new ExampleModule();
-var exampleModuleClient;
 
 function ExampleModule() {
     this.getName = function() {
@@ -143,12 +130,14 @@ function ExampleModule() {
     }
 }
 
+var exampleModule = new ExampleModule();
+
 function onEnable() {
-    exampleModuleClient = moduleManager.registerModule(exampleModule);
+    moduleManager.registerModule(exampleModule);
 };
 
 function onDisable() {
-    moduleManager.unregisterModule(exampleModuleClient);
+    moduleManager.unregisterModule(exampleModule );
 };
 ```
 
