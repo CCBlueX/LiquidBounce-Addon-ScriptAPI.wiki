@@ -10,4 +10,4 @@ The ScriptAPI has been introduced in LiquidBounce 1.8.9 b56 and will constantly 
 
 [LiquidBounce Website](https://liquidbounce.net)  
 [CCBlueX Website](https://ccbluex.net)<br>
-[Forum](https://forum.ccbluex.net/index.php)
+[Forum](https://forum.ccbluex.net/viewforum.php?id=16)
