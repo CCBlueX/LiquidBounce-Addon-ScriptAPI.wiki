@@ -143,10 +143,6 @@ function ExampleModule() {
     }
 }
 
-function onLoad() {
-    // Currently this event has to be in every script even if it is not directly needed.
-};
-
 function onEnable() {
     exampleModuleClient = moduleManager.registerModule(exampleModule);
 };
