@@ -98,7 +98,7 @@ To register a new module the following lines of code have to be added to the bot
 onLoad() is only used to register new Creative Inventory Tabs. 
 ```js
 function onLoad() {
-    // Currently this event has to be in every script even if it is not directly needed.
+    
 };
 ```
 
