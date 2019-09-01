@@ -2,6 +2,8 @@
 ```js
 function ExampleModule() {
 
+    var myBoolValue = value.createBoolean("MyBoolValue", true);
+
     // 'getName()' returns the name of the module. This name will be used in the ClickGUI/TabGUI.
     this.getName = function() {
         return "TestModule";
@@ -20,7 +22,15 @@ function ExampleModule() {
 
     // 'onEnable()' is being executed once the user activated the module.
     this.onEnable = function() {
+        if (myBoolValue.get()) {
+            chat.print("MyBoolValue is enabled.");
+        } else {
+            chat.print("MyBoolValue is disabled.");
+        }
+
         chat.print("§c§lHey! I am now enabled.");
+
+        myBoolValue.set(false);
     };
 
     /* 'onDisable()' is being executed once the user disabled the module. 
@@ -33,6 +43,12 @@ function ExampleModule() {
     if the module is enabled. */
     this.onUpdate = function() {
         mc.thePlayer.swingItem();
+    }
+
+    /* In 'addValues' custom values can be added to a module. Those will appear in the ClickGUI 
+    and can be changed by the user. */
+    this.addValues = function(values) {
+        values.add(myBoolValue)
     }
 }
 ```
@@ -94,4 +110,24 @@ this.onPacket = function(event) {
 
     var packet = event.getPacket();
 };
+
+this.onKey = function(event) {
+    // Code in here will be executed when a key is pressed
+
+    var pressedKey = event.getKey(); // ID of the pressed key (https://minecraft.gamepedia.com/Key_codes)
+};
+
+this.onMove = function(event) {
+    // Code in here will be executed when the player moved
+
+    var x = event.getX(); // Returns x-position of move
+    var y = event.getY(); // Returns y-position of move
+    var z = event.getZ(); // Returns z-position of move
+    var isSafeWalk = event.isSafeWalk(); // Whether SafeWalk is enabled for this event
+
+    event.setX(100); // Sets x-position of move to 100
+    event.setY(100); // Sets y-position of move to 100
+    event.setZ(100); // Sets z-position of move to 100
+    event.setSafeWalk(true); // Prevents player from falling of the edge of blocks
+}
 ```
