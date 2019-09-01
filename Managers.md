@@ -61,9 +61,9 @@ var description = killAuraModule.getDescription(); // Returns the description of
 var category = killAuraModule.getCategory(); // Returns the category of the module (String)
 var state = killAuraModule.getState(); // Returns whether a module is toggled (Boolean)
 var keyBind = killAuraModule.getBind(); // Returns the code of the key the module is bound to (Integer)
-var range = killAuraModule.getValue("Range"); // Gets a value of the module (Integer, Double, String)
-
-killAuraModule.setValue("Range", 5); // Sets a value of the module
+var range = killAuraModule.getValue("Range"); // Gets a value of the module 
+range.set(2.5); // Sets range value to 2.5
+range.get(); // Gets value of range (2.5)
 
 killAuraModule.setState(true); // Enables the module
 killAuraModule.setState(false); // Disables the module
