@@ -21,14 +21,13 @@ function Module() {
 }
 
 var module = new Module(); // The module has to be instantiated before it can be registered.
-var moduleClient; // A second variable has to be declared inside the script's body which will later contain a reference to the module used by the client. 
 
 function onEnable() {
-    moduleClient = moduleManager.registerModule(module); // The response has to be stored in the variable declared above.
+    moduleManager.registerModule(module); 
 };
 
 function onDisable() {
-    moduleManager.unregisterModule(moduleClient); // When unregistering the module, the client reference of it has to be used instead of the script's instance.
+    moduleManager.unregisterModule(module);
 }
 ```
 
@@ -40,14 +39,13 @@ function Command() {
 
 // References above
 var command = new Command();
-var commandClient;
 
 function onEnable() {
-    commandClient = commandManager.registerCommand(command);
+    commandManager.registerCommand(command);
 };
 
 function onDisable() {
-    commandManager.unregisterCommand(commandClient);
+    commandManager.unregisterCommand(command);
 }
 ```
 
@@ -74,7 +72,7 @@ killAuraModule.unregister(); // Unregisters the module from the ModuleManager
 killAuraModule.register(); // Registers the module to the ModuleManager
 ```
 
-## Retreive a command
+## Execute a command
 ```js
 commandManager.executeCommand(command, arguments);
 commandManager.executeCommand(command);
