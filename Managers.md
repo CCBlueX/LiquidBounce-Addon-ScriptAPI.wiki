@@ -20,14 +20,14 @@ function Module() {
     // ...
 }
 
-var module = new Module(); // The module has to be instantiated before it can be registered.
+var myModule = new Module(); // The module has to be instantiated before it can be registered.
 
 function onEnable() {
-    moduleManager.registerModule(module); 
+    moduleManager.registerModule(myModule); 
 };
 
 function onDisable() {
-    moduleManager.unregisterModule(module);
+    moduleManager.unregisterModule(myModule);
 }
 ```
 
