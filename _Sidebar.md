@@ -6,4 +6,4 @@
   * <a href="https://github.com/CCBlueX/LiquidBounce-ScriptAPI/wiki/Module-Events">Supported Events</a>
   * <a href="https://github.com/CCBlueX/LiquidBounce-ScriptAPI/wiki/Module-Values">Values</a>
 * <a href="https://github.com/CCBlueX/LiquidBounce-ScriptAPI/wiki/Custom-Commands">Creating Commands</a>
-* <a href="https://github.com/CCBlueX/LiquidBounce-ScriptAPI/wiki/Custom-Inventory-Tabs">Creating Invenory Tabs</a>
+* <a href="https://github.com/CCBlueX/LiquidBounce-ScriptAPI/wiki/Custom-Inventory-Tabs">Creating Inventory Tabs</a>
