@@ -75,5 +75,5 @@ this.onMove = function(event) {
     event.setY(100); // Sets y-position of move to 100
     event.setZ(100); // Sets z-position of move to 100
     event.setSafeWalk(true); // Prevents player from falling off the edge of blocks
-}
+};
 ```
