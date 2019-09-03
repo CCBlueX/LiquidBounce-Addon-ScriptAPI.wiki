@@ -49,7 +49,7 @@ this.onJump = function(event) {
 };
 
 this.onPacket = function(event) {
-    // Code in here will be executed when the client receives a packet
+    // Code in here will be executed when the client handles a packet
 
     event.cancelEvent() // Cancels the event
     event.isCancelled() // Whether the event has been cancelled
@@ -74,6 +74,6 @@ this.onMove = function(event) {
     event.setX(100); // Sets x-position of move to 100
     event.setY(100); // Sets y-position of move to 100
     event.setZ(100); // Sets z-position of move to 100
-    event.setSafeWalk(true); // Prevents player from falling of the edge of blocks
+    event.setSafeWalk(true); // Prevents player from falling off the edge of blocks
 }
 ```
