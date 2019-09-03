@@ -24,7 +24,7 @@ var myModule = new Module(); // The module has to be instantiated before it can 
 
 function onEnable() {
     moduleManager.registerModule(myModule); 
-};
+}
 
 function onDisable() {
     moduleManager.unregisterModule(myModule);
@@ -42,7 +42,7 @@ var command = new Command();
 
 function onEnable() {
     commandManager.registerCommand(command);
-};
+}
 
 function onDisable() {
     commandManager.unregisterCommand(command);
