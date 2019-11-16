@@ -6,6 +6,7 @@ Modules created with the ScriptAPI will appear in the ClickGUI and TabGUI. They 
 function ExampleModule() {
 
     var myBoolValue = value.createBoolean("MyBoolValue", true);
+    var myListValue = value.createList("MyListValue", ["Value1", "Value2", "Value3"], "Value2");
 
     // 'getName()' returns the name of the module. This name will be used in the ClickGUI/TabGUI.
     this.getName = function() {
@@ -21,6 +22,11 @@ function ExampleModule() {
     // 'getCategory()' returns the name of the ClickGUI/TabGUI category the module should be added to.
     this.getCategory = function() {
         return "Exploit";
+    };
+
+    // 'getTag()' returns a string which will be shown next to the module's name in the ArrayList.
+    this.getTag = function() {
+        return listValue.get(); // Has to be a string
     };
 
     // 'onEnable()' is being executed once the user activated the module.
